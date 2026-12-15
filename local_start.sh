@@ -11,7 +11,7 @@ fi
 export BIO_REST_INSTANCE_PATH="$INSTANCE_DIR"
 export FLASK_APP="idms.persistence:create_app()"
 export PYTHONPATH="src:$PYTHONPATH"
-export FLASK_ENV=development
+export FLASK_DEBUG=1
 PORT=6${UID: -3}
 # PORT=8080
 

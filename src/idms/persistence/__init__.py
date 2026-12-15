@@ -17,7 +17,7 @@ migrate = Migrate()
 
 
 def create_app(test_config=None):
-    instance_path = os.environ.get("BIO_REST_INSTANCE_PATH")
+    instance_path = os.environ.get("BIO_REST_INSTANCE_PATH", os.path.abspath("instance"))
 
     # Initialize app
     app = Flask(__name__, instance_path=instance_path, instance_relative_config=True)

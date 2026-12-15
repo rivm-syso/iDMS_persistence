@@ -19,12 +19,20 @@ from idms.persistence.exceptions import (
 
 
 def admin_session():
-    admin_connect_params = copy.deepcopy(DEFAULT_CONNECT_PARAMETERS)
+    default_connect_params = copy.deepcopy(DEFAULT_CONNECT_PARAMETERS)
     connect_parms = current_app.config.get("IRODS_INTERNAL", {})
-    for key in ADMIN_CONNECT_PARAMETERS:
-        if key in connect_parms:
-            admin_connect_params[key] = connect_parms.get(key)
-    session = iRODSSession(**admin_connect_params)
+    admin_connect_params = {
+        k: v
+        for k, v in connect_parms.items()
+        if k in {"host", "port", "zone", "user", "password"} or k.startswith("irods_")
+    }
+
+    params = {
+        **default_connect_params,
+        **admin_connect_params
+    }
+    
+    session = iRODSSession(**params)
     return session
 
 

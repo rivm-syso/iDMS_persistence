@@ -38,7 +38,7 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["idms.persistence"]
+include = ["idms.persistence*"]
 
 [tool.uv.sources]
 # only works for gitlab ci/cd during uv sync

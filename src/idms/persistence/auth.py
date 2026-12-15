@@ -15,16 +15,10 @@ cache = Cache()
 auth = HTTPBasicAuth()
 
 @auth.verify_password
-def verify_password(username, password):
-    native_password = get_irods_pw_cached(username, password)
-    if native_password is None:
-        cache.delete_memoized(get_irods_pw_cached)
-        native_password = get_irods_pw_cached(username, password)
-    if native_password is None:
-        return False
-    if not hasattr(g, 'sess'):
-        return irods_login(username, native_password)
-    return True
+def verify_password(username, native_password):
+    # assume native password, let caller of the api give native token.
+    # this also will allow native user requests
+    return irods_login(username, native_password)
 
 def irods_login_pam(username, password):
     return irods_login(username, password, authentication_scheme="pam_password")
